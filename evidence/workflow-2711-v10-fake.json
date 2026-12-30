@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 2,
+  "name": "2711 parked checklist fixture",
+  "version": "0.1.0",
+  "description": "Fixture for circus #2711 acceptance item 2: the repository fake agent declares the runtime checklist through the real host MCP tool and parks unconfirmed.",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "workflow",
+      "position": {
+        "x": 80,
+        "y": 200
+      },
+      "data": {
+        "kind": "start",
+        "title": "开始",
+        "description": "",
+        "inputVariables": []
+      },
+      "deletable": false
+    },
+    {
+      "id": "writer",
+      "type": "workflow",
+      "position": {
+        "x": 400,
+        "y": 200
+      },
+      "data": {
+        "kind": "agent",
+        "title": "Agent：声明清单（fixture）",
+        "description": "",
+        "agentConfig": {
+          "schemaVersion": 10,
+          "executor": {
+            "agentCli": "official/ora-space.opencode",
+            "modelId": "anthropic/claude-sonnet-4"
+          },
+          "retry": {
+            "enabled": false,
+            "maxRetries": 0,
+            "initialDelaySeconds": 0
+          },
+          "interactive": true,
+          "completionSignal": "agent",
+          "completion": {
+            "checklist": true
+          },
+          "prompt": "[fake-checklist:reports/summary.md+|reports/kept.md+] FAKE_REPLY: declared"
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "workflow",
+      "position": {
+        "x": 720,
+        "y": 200
+      },
+      "data": {
+        "kind": "output",
+        "title": "输出",
+        "description": "",
+        "outputs": [
+          {
+            "name": "result",
+            "variableSelector": [
+              "writer",
+              "output"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-start-writer",
+      "type": "workflow",
+      "source": "start",
+      "target": "writer"
+    },
+    {
+      "id": "e-writer-output",
+      "type": "workflow",
+      "source": "writer",
+      "target": "output"
+    }
+  ],
+  "annotations": [],
+  "globalVariables": []
+}

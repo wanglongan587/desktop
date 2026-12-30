@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "name": "2711 real-agent checklist",
+  "version": "0.1.0",
+  "description": "Acceptance workflow for circus #2711: a real Claude Code agent declares a runtime deliverable checklist through the host tool, parks, and is confirmed by a human.",
+  "viewport": { "x": 0, "y": 0, "zoom": 1 },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "workflow",
+      "position": { "x": 80, "y": 200 },
+      "data": { "kind": "start", "title": "开始", "description": "", "inputVariables": [] },
+      "deletable": false
+    },
+    {
+      "id": "writer",
+      "type": "workflow",
+      "position": { "x": 400, "y": 200 },
+      "data": {
+        "kind": "agent",
+        "title": "Claude Code：撰写报告",
+        "description": "",
+        "agentConfig": {
+          "schemaVersion": 10,
+          "executor": { "agentCli": "official/ora-space.claude", "modelId": "default" },
+          "retry": { "enabled": false, "maxRetries": 0, "initialDelaySeconds": 0 },
+          "interactive": true,
+          "completionSignal": "agent",
+          "completion": { "checklist": true },
+          "prompt": "You are completing one documentation step in this git repository. The deliverables of this step are `reports/summary.md` and `reports/kept.md`.\n\nOn this first turn do exactly three things and then stop:\n1. Call the host MCP tool `ora_declare_workflow_checklist` exactly as the <workflow_checklist> block instructs, passing its attemptToken unchanged, with these items: {\"path\": \"reports/summary.md\", \"mustChange\": true, \"description\": \"Summary report\"} and {\"path\": \"reports/kept.md\", \"mustChange\": true, \"description\": \"Kept list\"}.\n2. Overwrite `reports/summary.md` with a short markdown summary (2-3 lines) of what this repository is for, and overwrite `reports/kept.md` with a bullet list of two files you kept.\n3. Reply with one short line saying the files are written. Do NOT call `ora_complete_workflow_step` on this turn and do not report completion yet; just end your turn.\n\nLater, when the human continues the step and asks you to complete, follow the <workflow_completion> block and call `ora_complete_workflow_step` with its attemptToken."
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "workflow",
+      "position": { "x": 720, "y": 200 },
+      "data": {
+        "kind": "output",
+        "title": "输出",
+        "description": "",
+        "outputs": [{ "name": "result", "variableSelector": ["writer", "output"] }]
+      }
+    }
+  ],
+  "edges": [
+    { "id": "e-start-writer", "type": "workflow", "source": "start", "target": "writer" },
+    { "id": "e-writer-output", "type": "workflow", "source": "writer", "target": "output" }
+  ],
+  "annotations": [],
+  "globalVariables": []
+}

@@ -1,0 +1,115 @@
+{
+  "run": {
+    "id": "10d79b5e-870b-4c11-bd8a-1ea6d44c3c5f",
+    "workspaceId": "68468d33-eeac-4b84-b6b1-e854ab7b500e",
+    "workflowId": "2ca11c6b-8b88-4512-a31d-0a0ceef382a3",
+    "snapshotId": "457e1f8b-5db1-4227-840b-9729099bd42f",
+    "name": "2711 停靠状态 fixture",
+    "status": "awaitingInput",
+    "state": "{\"current_nodes\":[\"writer\"]}",
+    "input": null,
+    "output": null,
+    "error": null,
+    "startedAt": 1798599384132,
+    "finishedAt": null,
+    "createdAt": 1798599383978,
+    "updatedAt": 1798599384139
+  },
+  "row": {
+    "id": "04dc8922-b45f-4eff-8981-d7667c4190d3",
+    "runId": "10d79b5e-870b-4c11-bd8a-1ea6d44c3c5f",
+    "scopeId": "root:10d79b5e-870b-4c11-bd8a-1ea6d44c3c5f",
+    "nodeId": "writer",
+    "nodeType": "agent",
+    "sessionId": "5ede682f-8999-494a-9858-215e7eaa82ed",
+    "status": "pending",
+    "input": "[fake-checklist:reports/summary.md+|reports/kept.md+] FAKE_REPLY: declared",
+    "output": null,
+    "error": null,
+    "payload": "{\"executorRoute\":{\"requested\":{\"agentCli\":\"official/ora-space.opencode\",\"modelId\":\"anthropic/claude-sonnet-4\"},\"reason\":\"explicit\",\"skipped\":[]},\"checkpoint\":\"c7c35ad42acf613d70b94568a1af2d08ca115eb8\",\"snapshot_id\":\"457e1f8b-5db1-4227-840b-9729099bd42f\",\"effectiveExecutor\":{\"agentCli\":\"official/ora-space.opencode\",\"modelId\":\"anthropic/claude-sonnet-4\"},\"completion\":{\"userSeq\":3,\"turnKey\":{\"userSeq\":3,\"endedSeq\":5},\"stopReason\":\"end_turn\",\"turnOrigin\":\"workflow\",\"parkKind\":\"awaiting_user\",\"blockers\":[{\"kind\":\"turn_unconfirmed\"},{\"kind\":\"agent_confirmation_pending\"}],\"warnings\":[],\"outputDigest\":\"sha256:1cd9c13445af3eb333c74de843adf70f61a46e8c0ef97022d14ae7cc2664c106\",\"provisional\":false},\"completionPolicy\":\"agent\",\"agentSignal\":{\"signalId\":\"54af7e13-d89c-4dba-ad23-8790587bcf7d\",\"requestedAt\":1798599385134,\"turnKey\":{\"userSeq\":3,\"endedSeq\":5}},\"autoAcceptAgentCompletion\":false,\"deliverableChecklist\":{\"current\":{\"revision\":1,\"declarationId\":\"14399f5e-7756-4de3-a95d-a9d0d5731e40\",\"attemptId\":\"87ba0e04-1cd0-4466-93b3-4a77796e1b29\",\"turnKey\":{\"userSeq\":3,\"endedSeq\":5},\"declaredAt\":1798599385169,\"digest\":\"sha256:d27d2b476cfb813ff0909d3fe21a357d20ba0270f93caeb8d2867fd26bd22a11\",\"items\":[{\"path\":\"reports/kept.md\",\"mustChange\":true},{\"path\":\"reports/summary.md\",\"mustChange\":true}]},\"confirmation\":null,\"observation\":{\"revision\":1,\"turnKey\":{\"userSeq\":3,\"endedSeq\":5},\"undecidablePaths\":[]}}}",
+    "iteration": null,
+    "startedAt": 1798599384139,
+    "finishedAt": null,
+    "createdAt": 1798599384139,
+    "updatedAt": 1798599385347
+  },
+  "payload": {
+    "executorRoute": {
+      "requested": {
+        "agentCli": "official/ora-space.opencode",
+        "modelId": "anthropic/claude-sonnet-4"
+      },
+      "reason": "explicit",
+      "skipped": []
+    },
+    "checkpoint": "c7c35ad42acf613d70b94568a1af2d08ca115eb8",
+    "snapshot_id": "457e1f8b-5db1-4227-840b-9729099bd42f",
+    "effectiveExecutor": {
+      "agentCli": "official/ora-space.opencode",
+      "modelId": "anthropic/claude-sonnet-4"
+    },
+    "completion": {
+      "userSeq": 3,
+      "turnKey": {
+        "userSeq": 3,
+        "endedSeq": 5
+      },
+      "stopReason": "end_turn",
+      "turnOrigin": "workflow",
+      "parkKind": "awaiting_user",
+      "blockers": [
+        {
+          "kind": "turn_unconfirmed"
+        },
+        {
+          "kind": "agent_confirmation_pending"
+        }
+      ],
+      "warnings": [],
+      "outputDigest": "sha256:1cd9c13445af3eb333c74de843adf70f61a46e8c0ef97022d14ae7cc2664c106",
+      "provisional": false
+    },
+    "completionPolicy": "agent",
+    "agentSignal": {
+      "signalId": "54af7e13-d89c-4dba-ad23-8790587bcf7d",
+      "requestedAt": 1798599385134,
+      "turnKey": {
+        "userSeq": 3,
+        "endedSeq": 5
+      }
+    },
+    "autoAcceptAgentCompletion": false,
+    "deliverableChecklist": {
+      "current": {
+        "revision": 1,
+        "declarationId": "14399f5e-7756-4de3-a95d-a9d0d5731e40",
+        "attemptId": "87ba0e04-1cd0-4466-93b3-4a77796e1b29",
+        "turnKey": {
+          "userSeq": 3,
+          "endedSeq": 5
+        },
+        "declaredAt": 1798599385169,
+        "digest": "sha256:d27d2b476cfb813ff0909d3fe21a357d20ba0270f93caeb8d2867fd26bd22a11",
+        "items": [
+          {
+            "path": "reports/kept.md",
+            "mustChange": true
+          },
+          {
+            "path": "reports/summary.md",
+            "mustChange": true
+          }
+        ]
+      },
+      "confirmation": null,
+      "observation": {
+        "revision": 1,
+        "turnKey": {
+          "userSeq": 3,
+          "endedSeq": 5
+        },
+        "undecidablePaths": []
+      }
+    }
+  }
+}

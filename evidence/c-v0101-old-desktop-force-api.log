@@ -1,0 +1,2 @@
+FORCE+CONFIRM_INITIAL: {"status":"succeeded","error":null}
+AFTER: run succeeded null nodes ["start:succeeded","writer:succeeded","output:succeeded"] confirmation null completion_forced {"by":"human","blockers":[{"kind":"checklist_confirmation_pending"},{"kind":"checklist_item_unchanged","params":{"path":"reports/kept.md"}},{"kind":"checklist_item_unchanged","params":{"path":"reports/summary.md"}},{"kind":"agent_confirmation_pending"}],"stop_cause":null,"without_turn":false,"output_source":"turn_window"}

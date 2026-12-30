@@ -1,0 +1,7 @@
+FORCE ACTION PRESENT: false
+force click: Timed out: force action (last: null)
+dialog: Timed out: force dialog (last: false)
+DIALOG TEXT: 
+confirm force click: Timed out: confirm force (last: null)
+AFTER FORCE BODY: 请专注于当前步骤，并让最终回复成为可供后续步骤直接使用的清晰交付内容。 | 当前步骤: "Agent：声明清单（fixture）" (writer) | 任务要求: | [fake-checklist:reports/summary.md+|reports/kept.md+] FAKE_REPLY: declared | </current_workflow_step> |   | <workflow_context> | 工作流全景 | 以下是当前步骤开始时的完整工作流快照。请据此理解自己所处的位置及后续交付方向；除非当前任务明确要求，否则不要代替其他节点执行任务。 | 直接前置节点: "开始" (start) | 直接后续节点: "输出" (output) |   | 执行拓扑与当前状态: | [已成功] "开始" (start) -> "Agent：声明清单（fixture）" (writer) | [运行中，当前节点] "Agent：声明清单（fixture）" (writer) -> "输出" (output) | [未开始] "输出" (output) -> （无） | </workflow_context> | 10:56 | 匿名用户: 你说 | Fake agent received: [fake-checklist:reports/summary.md+|reports/kept.md+] FAKE_REPLY: declared | 10:56 · 用时 0s | 助手回复 | 会话信息 / 诊断 | 智能体已标记完成，等待你的确认 | 继续当前步骤 | 确认并完成 | 上次完成被拒绝 | 运行时交付物清单：当前修订尚未确认。 | 运行时交付物清单：reports/kept.md 与节点开始时的基线相同。 | 运行时交付物清单：reports/summary.md 与节点开始时的基线相同。 | 完全访问 | Claude Code | MiniMax-M4 | Agent：声明清单（fixture） | 等待参与 | Agent 模型 | ora-space.opencode · anthropic/claude-sonnet-4 | 自定义 Prompt | [fake-checklist:reports/summary.md+|reports/kept.md+] FAKE_REPLY: declared | 角色 | 长时间未收到进展时 | 按默认超时规则处理 | 发送前失败自动重试 | 不重试（交互模式节点） | 模型选择记录 | 执行 | 从此位置编辑并续跑 | 查看执行记录 04dc8922-b45f-4eff-8981-d7667c4190d3 | 时间 | 10:56:24 — — | 成果 | 该步骤产出后会显示在这里。
+AFTER FORCE: run awaitingInput null node pending confirmation null completion_forced null

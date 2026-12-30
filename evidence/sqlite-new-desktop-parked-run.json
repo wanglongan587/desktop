@@ -1,0 +1,102 @@
+{
+  "run": {
+    "id": "10d79b5e-870b-4c11-bd8a-1ea6d44c3c5f",
+    "run_status": 1,
+    "state": "{\"current_nodes\":[\"writer\"]}",
+    "error": null,
+    "payload": "{\"locale\":\"zh-CN\",\"skillMaterialization\":{\"bindings\":[]},\"startNodeId\":\"start\",\"variablePool\":{\"revision\":4,\"catalog\":{\"output.output\":{\"valueType\":\"string\",\"writer\":\"output\"},\"start.input\":{\"valueType\":\"string\",\"writer\":\"start\"},\"sys.timestamp\":{\"valueType\":\"number\",\"writer\":\"sys\"},\"sys.workflow_id\":{\"valueType\":\"string\",\"writer\":\"sys\"},\"writer.output\":{\"valueType\":\"string\",\"writer\":\"writer\"}},\"values\":{\"sys.timestamp\":1798599384132,\"sys.workflow_id\":\"2ca11c6b-8b88-4512-a31d-0a0ceef382a3\"}},\"conditionDecisions\":{},\"injectLastFailure\":true}",
+    "finished_at": null
+  },
+  "node_runs": [
+    {
+      "node_id": "start",
+      "status": 2,
+      "error": null,
+      "payload": null
+    },
+    {
+      "node_id": "writer",
+      "status": 0,
+      "error": null,
+      "payload": {
+        "executorRoute": {
+          "requested": {
+            "agentCli": "official/ora-space.opencode",
+            "modelId": "anthropic/claude-sonnet-4"
+          },
+          "reason": "explicit",
+          "skipped": []
+        },
+        "checkpoint": "c7c35ad42acf613d70b94568a1af2d08ca115eb8",
+        "snapshot_id": "457e1f8b-5db1-4227-840b-9729099bd42f",
+        "effectiveExecutor": {
+          "agentCli": "official/ora-space.opencode",
+          "modelId": "anthropic/claude-sonnet-4"
+        },
+        "completion": {
+          "userSeq": 3,
+          "turnKey": {
+            "userSeq": 3,
+            "endedSeq": 5
+          },
+          "stopReason": "end_turn",
+          "turnOrigin": "workflow",
+          "parkKind": "awaiting_user",
+          "blockers": [
+            {
+              "kind": "turn_unconfirmed"
+            },
+            {
+              "kind": "agent_confirmation_pending"
+            }
+          ],
+          "warnings": [],
+          "outputDigest": "sha256:1cd9c13445af3eb333c74de843adf70f61a46e8c0ef97022d14ae7cc2664c106",
+          "provisional": false
+        },
+        "completionPolicy": "agent",
+        "agentSignal": {
+          "signalId": "54af7e13-d89c-4dba-ad23-8790587bcf7d",
+          "requestedAt": 1798599385134,
+          "turnKey": {
+            "userSeq": 3,
+            "endedSeq": 5
+          }
+        },
+        "autoAcceptAgentCompletion": false,
+        "deliverableChecklist": {
+          "current": {
+            "revision": 1,
+            "declarationId": "14399f5e-7756-4de3-a95d-a9d0d5731e40",
+            "attemptId": "87ba0e04-1cd0-4466-93b3-4a77796e1b29",
+            "turnKey": {
+              "userSeq": 3,
+              "endedSeq": 5
+            },
+            "declaredAt": 1798599385169,
+            "digest": "sha256:d27d2b476cfb813ff0909d3fe21a357d20ba0270f93caeb8d2867fd26bd22a11",
+            "items": [
+              {
+                "path": "reports/kept.md",
+                "mustChange": true
+              },
+              {
+                "path": "reports/summary.md",
+                "mustChange": true
+              }
+            ]
+          },
+          "confirmation": null,
+          "observation": {
+            "revision": 1,
+            "turnKey": {
+              "userSeq": 3,
+              "endedSeq": 5
+            },
+            "undecidablePaths": []
+          }
+        }
+      }
+    }
+  ]
+}
