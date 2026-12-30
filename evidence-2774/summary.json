@@ -1,0 +1,35 @@
+{
+  "results": [
+    {
+      "name": "缺 id 的 edge 文件能通过预览（复现 #2753 前提）",
+      "ok": true,
+      "detail": "预览显示「确认导入」"
+    },
+    {
+      "name": "确认后不再出现「Ora 返回了无法识别的响应」",
+      "ok": true,
+      "detail": "工作流定义无效：edge[1] (\"understand\" → \"quality\") is missing id"
+    },
+    {
+      "name": "校验错误明确指出 edge 的 id 问题",
+      "ok": true,
+      "detail": "工作流定义无效：edge[1] (\"understand\" → \"quality\") is missing id"
+    },
+    {
+      "name": "非法文件未被创建工作流",
+      "ok": true,
+      "detail": "workflows=0"
+    },
+    {
+      "name": "合法文档导入成功（创建 + 发布，真实后端）",
+      "ok": true,
+      "detail": "{\"id\":\"74c21a31-bd82-43ab-9e7b-8ed1597f131b\",\"namespace\":\"local\",\"name\":\"2774 e2e 正常导入\",\"publishedVersion\":null,\"sourcePluginId\":null,\"createdAt\":1798624803399,\"updatedAt\":1798624803399}"
+    },
+    {
+      "name": "导入后的图保留全部节点与边",
+      "ok": true,
+      "detail": "nodes=6 edges=6"
+    }
+  ],
+  "at": "2026-12-30T10:00:06.349Z"
+}
