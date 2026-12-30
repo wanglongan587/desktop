@@ -1,0 +1,4 @@
+[{"id":"57022d50-33be-4e20-966c-f0a88d79311b","agent_cli":"official/ora-space.opencode","agent_session_id":"ses_d3ad669a9ffefEQ4dYzdUAnPvs","host_capabilities":"workflow_completion,workflow_checklist","status":1},
+{"id":"1dc17f6f-4ead-4d17-8114-dc35ee88b9c8","agent_cli":"official/ora-space.opencode","agent_session_id":"ses_d3ac5efabffe6y7fJsuY24wtIG","host_capabilities":"workflow_completion,workflow_checklist","status":1},
+{"id":"932490c5-fa9a-4d90-bde6-68d5e74fa598","agent_cli":"official/ora-space.opencode","agent_session_id":"ses_d3aae0d0effeTrnzjoK8JTVXoJ","host_capabilities":"workflow_completion,workflow_checklist","status":1},
+{"id":"2be8ed02-b2d8-433c-a8dc-aa6f190551b1","agent_cli":"official/ora-space.opencode","agent_session_id":"ses_d3aab1442ffeKiEMiQkxuBQsAo","host_capabilities":"workflow_completion,workflow_checklist","status":1}]

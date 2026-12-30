@@ -1,0 +1,22 @@
+{
+  "name": "@ora/contracts",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "generate:error-schema": "ts-to-zod src/dto/error.ts src/error.schema.ts",
+    "lint": "tsc -p tsconfig.json --noEmit && eslint src tests --max-warnings 0",
+    "test": "deno run -A ../../scripts/run-with-clean-stderr.ts \"tsc -p tsconfig.json --noEmit && deno test --no-check -A tests/*.test.ts\""
+  },
+  "dependencies": {
+    "@agentclientprotocol/sdk": "1.3.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "react-diff-view": "3.3.3",
+    "ts-to-zod": "5.1.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  }
+}

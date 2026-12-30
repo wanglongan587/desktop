@@ -1,0 +1,430 @@
+# PR test workflow (cross-platform crates and targeted Windows proxy coverage).
+#
+# Triggers:
+# - pull_request (any base branch): runs the test blocks affected by the change set.
+# - push to main: runs all blocks unconditionally. This doubles as the
+#   post-merge verification and as the only cache producer — PR runs can read
+#   caches created on main, but caches written inside a PR are scoped to that
+#   PR and invisible to other PRs, so PR runs are restore-only (save-if below).
+
+name: pr-tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-tests-${{ github.ref }}
+  # Cancel superseded runs on PR pushes only; never cancel main runs, they
+  # are the cache producers.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      frontend: ${{ steps.filter.outputs.frontend }}
+      crates: ${{ steps.filter.outputs.crates }}
+      tauri: ${{ steps.filter.outputs.tauri }}
+      e2e: ${{ steps.filter.outputs.e2e }}
+      release-notes: ${{ steps.filter.outputs.release-notes }}
+    steps:
+      # On push to main every block runs regardless, so the filter only needs
+      # to execute for pull_request events (where it diffs via the API and
+      # needs no checkout).
+      - name: Detect affected blocks
+        id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@v4.0.3
+        with:
+          filters: |
+            shared: &shared
+              - 'Taskfile.yml'
+              - '.github/workflows/**'
+              - 'scripts/**'
+              - 'package.json'
+              - 'deno.lock'
+              - 'deno.json'
+              - '.deno-version'
+              - 'tsconfig*.json'
+              - 'eslint.config.js'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
+              - 'rust-toolchain.toml'
+              - 'docker/Dockerfile'
+            frontend:
+              - *shared
+              - 'release-notes/**'
+              - 'packages/**'
+              - 'crates/contracts/**'
+              - 'xtask/**'
+              - 'apps/desktop/web/**'
+              - 'apps/desktop/src-tauri/bindings.rs'
+              - 'apps/desktop/src-tauri/bindings/**'
+              - 'apps/desktop/index.html'
+              - 'apps/desktop/*.json'
+              - 'apps/desktop/*.ts'
+              - 'apps/desktop/tsconfig*.json'
+            crates:
+              - *shared
+              - 'crates/**'
+              - '.gitmodules'
+              - 'third_party/cloud'
+              - 'apps/ora-reaper/**'
+              - 'apps/ora-node/**'
+              - 'apps/ora-controller/**'
+              - 'xtask/**'
+              - 'apps/desktop/src-tauri/bindings.rs'
+              - 'apps/desktop/src-tauri/bindings/**'
+            tauri:
+              - *shared
+              - 'crates/**'
+              - 'apps/desktop/src-tauri/**'
+            e2e:
+              - *shared
+              - 'crates/**'
+              - 'e2e/**'
+            release-notes:
+              - 'release-notes/**'
+
+  toolchain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version-file: .deno-version
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
+      - run: deno task check:toolchain
+
+  # The format of the notes is covered by the frontend block; this compares the
+  # coverage list of an upcoming version with the history of main.
+  release-notes:
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.release-notes == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version-file: .deno-version
+      # HEAD is the merge with the base, so the branch itself is named explicitly.
+      - run: deno run -A scripts/release.ts check-pr origin/main "$BRANCH_HEAD"
+        env:
+          BRANCH_HEAD: ${{ github.event.pull_request.head.sha }}
+
+  frontend:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.frontend == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: arduino/setup-task@v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version-file: .deno-version
+          cache: true
+      # test:frontend verifies Rust-owned contract generation without modifying the checkout
+      # and also runs the Desktop frontend tests.
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: deno install --frozen
+      - run: task test:frontend
+
+  crates:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.crates == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2022]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - uses: arduino/setup-task@v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version-file: .deno-version
+      - run: deno task check:toolchain
+      # `task lint:crates` proves the committed Cloud contract client matches the submodule's pinned
+      # commit by regenerating it with buf's remote plugins; the submodule is initialized sparse.
+      - uses: bufbuild/buf-action@v1
+        if: runner.os != 'Windows'
+        with:
+          setup_only: true
+          version: 1.73.0
+      - run: task proto:init
+        if: runner.os != 'Windows'
+      # The root workspace now contains both shared crates and Tauri packages.
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # zip's XZ support links Rust test binaries against liblzma.
+      - name: Install Rust system dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y liblzma-dev openssh-server gsettings-desktop-schemas libglib2.0-dev
+          # The test daemon itself runs as the ordinary runner user on an ephemeral port.
+          sudo install -d -m 0755 /run/sshd
+      # ora-fs search tests spawn ripgrep by command name. Keep the downloaded
+      # sidecar outside the repository and expose it through the job PATH.
+      - name: Setup ripgrep
+        run: |
+          deno run -A scripts/setup-binary.ts rg
+          mkdir -p "$RUNNER_TEMP/bin"
+          target_triple="$(rustc -vV | sed -n 's/^host: //p')"
+          executable_suffix=""
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            executable_suffix=".exe"
+          fi
+          mv "apps/desktop/src-tauri/binaries/rg-${target_triple}${executable_suffix}" "$RUNNER_TEMP/bin/rg${executable_suffix}"
+          chmod +x "$RUNNER_TEMP/bin/rg${executable_suffix}"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/bin/rg${executable_suffix}" --version
+        env:
+          RG_VERSION: 15.2.0
+      - run: task test:crates
+      - name: Verify real script interpreters with the Desktop host reaper
+        env:
+          CARGO_INCREMENTAL: "0"
+        run: |
+          cargo build --locked -p ora-reaper
+          reaper="$PWD/target/debug/ora-reaper"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            reaper="$(cygpath -wa "$reaper.exe")"
+          fi
+          ORA_SCRIPT_ACCEPTANCE_REAPER="$reaper" cargo test --locked -p ora-backend --lib host_reaper_four_language_acceptance -- --ignored --nocapture
+      - name: Verify recovery with Ubuntu 22.04 Git 2.34.1
+        if: runner.os == 'Linux'
+        env:
+          CARGO_INCREMENTAL: "0"
+        run: |
+          # Extract a pinned distribution Git into a temporary directory. The system Git and
+          # modern-Git test run remain unchanged; only the focused recovery tests use it.
+          legacy_git="$RUNNER_TEMP/ora-legacy-git"
+          mkdir -p "$legacy_git"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://archive.ubuntu.com/ubuntu/pool/main/g/git/git_2.34.1-1ubuntu1_amd64.deb \
+            -o "$legacy_git/git.deb"
+          echo "0a0bd5c85eafb688025d68e69f49919591b22abf8b7d608d7e64307714d361ca  $legacy_git/git.deb" | sha256sum --check
+          dpkg-deb --extract "$legacy_git/git.deb" "$legacy_git/extracted"
+          export PATH="$legacy_git/extracted/usr/bin:$PATH"
+          export GIT_EXEC_PATH="$legacy_git/extracted/usr/lib/git-core"
+          test "$(git --version)" = 'git version 2.34.1'
+          cargo test --locked -p ora-backend --lib backup_fidelity
+          cargo test --locked -p ora-backend --lib script_confirmation_tests::recovery
+          cargo test --locked -p gitlancer --test checkpoint checkpoint_alias_proof
+      - name: Test and lint Desktop proxy backends
+        run: |
+          cargo test --locked -p ora-utils --features http-reqwest,desktop-proxy http::
+          cargo clippy --locked -p ora-utils --features http-reqwest,desktop-proxy --lib -- -D warnings
+
+  tauri:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.tauri == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: arduino/setup-task@v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version-file: .deno-version
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # These libraries are only needed by the Tauri crate.
+      - name: Install Tauri system dependencies
+        timeout-minutes: 16
+        env:
+          DEBIAN_FRONTEND: noninteractive
+        run: |
+          install_tauri_dependencies() {
+            sudo apt-get update
+            sudo env DEBIAN_FRONTEND="$DEBIAN_FRONTEND" \
+              apt-get install -y --no-install-recommends \
+                libwebkit2gtk-4.1-dev \
+                libgtk-3-dev \
+                libayatana-appindicator3-dev \
+                librsvg2-dev \
+                libxdo-dev \
+                libssl-dev \
+                build-essential
+          }
+          export -f install_tauri_dependencies
+
+          for attempt in 1 2 3; do
+            echo "::group::Install Tauri system dependencies (attempt ${attempt}/3)"
+            if timeout --kill-after=10s 5m \
+              bash -euo pipefail -c install_tauri_dependencies; then
+              echo "::endgroup::"
+              exit 0
+            else
+              status=$?
+            fi
+            echo "::endgroup::"
+
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Tauri system dependency installation failed after 3 attempts (last exit code: ${status})"
+              exit "$status"
+            fi
+
+            echo "::warning::Tauri system dependency installation failed with exit code ${status}; retrying in 10 seconds"
+            sleep 10
+          done
+      - run: task test:tauri
+
+  e2e:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.e2e == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: arduino/setup-task@v3.0.0
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version-file: .deno-version
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: . -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Install workspace syscall probe
+        run: command -v strace || { sudo apt-get update && sudo apt-get install -y strace; }
+      - run: task test:e2e
+        env:
+          ORA_GET_RUN_IO_TRACE: "1"
+
+  windows-proxy-407:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.tauri == 'true' || needs.changes.outputs.e2e == 'true'
+    runs-on: windows-2022
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-proxy-407
+          workspaces: . -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - name: Test connection checks, marketplace, and updater after proxy 407
+        shell: bash
+        run: |
+          run_one_proxy_test() {
+            # A filter that matches no tests also exits with status zero.
+            local output
+            output="$(mktemp)"
+            cargo test --locked "$@" -- --exact --format terse | tee "$output"
+            grep -Fq 'test result: ok. 1 passed; 0 failed;' "$output"
+          }
+          run_one_proxy_test -p ora-desktop --lib network_proxy::tests::check_reports_proxy_authentication_failures
+          run_one_proxy_test -p ora-desktop-tests --test plugin-marketplace source_proxy::marketplace_407_never_falls_back_to_direct
+          run_one_proxy_test -p ora-desktop --lib update::service::proxy_tests::package_407_publishes_an_authentication_failure
+          run_one_proxy_test -p ora-desktop --lib update::service::proxy_tests::updater_package_407_never_contacts_direct_origin
+          run_one_proxy_test -p ora-desktop --lib update::service::proxy_tests::manifest_407_publishes_an_authentication_failure
+
+  windows-tauri:
+    needs: changes
+    if: github.event_name == 'push' || needs.changes.outputs.tauri == 'true'
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup show active-toolchain || rustup toolchain install
+          rustc --version
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-tauri
+          workspaces: . -> target
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - run: cargo clippy --locked -p ora-desktop -- -D warnings
+      - shell: bash
+        run: |
+          cargo test --locked -p ora-desktop --lib blob_round_trips_as_utf16 -- --format terse | tee credential-test.log
+          grep -Fq 'test result: ok. 1 passed; 0 failed;' credential-test.log
+
+  # Aggregate gate: the single check to mark as "required" in branch
+  # protection. Skipped blocks count as success; failures and cancellations
+  # propagate. Without this, a required-but-path-skipped job would leave the
+  # PR pending forever.
+  ci-ok:
+    needs:
+      [
+        changes,
+        toolchain,
+        release-notes,
+        frontend,
+        crates,
+        tauri,
+        e2e,
+        windows-tauri,
+        windows-proxy-407,
+      ]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check aggregated job results
+        env:
+          RESULTS: >-
+            changes=${{ needs.changes.result }}
+            toolchain=${{ needs.toolchain.result }}
+            release-notes=${{ needs.release-notes.result }}
+            windows-tauri=${{ needs.windows-tauri.result }}
+            frontend=${{ needs.frontend.result }}
+            crates=${{ needs.crates.result }}
+            tauri=${{ needs.tauri.result }}
+            e2e=${{ needs.e2e.result }}
+            windows-proxy-407=${{ needs.windows-proxy-407.result }}
+        run: |
+          echo "$RESULTS"
+          for entry in $RESULTS; do
+            result="${entry#*=}"
+            if [ "$result" = "failure" ] || [ "$result" = "cancelled" ]; then
+              echo "::error::Job ${entry%%=*} finished with result '$result'"
+              exit 1
+            fi
+          done

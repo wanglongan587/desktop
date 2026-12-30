@@ -1,0 +1,72 @@
+{
+  "name": "2733 real opencode checklist",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "workflow",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "data": {
+        "kind": "start",
+        "title": "开始"
+      }
+    },
+    {
+      "id": "writer",
+      "type": "workflow",
+      "position": {
+        "x": 0,
+        "y": 120
+      },
+      "data": {
+        "kind": "agent",
+        "title": "更新报告",
+        "agentConfig": {
+          "retry": {
+            "enabled": false,
+            "maxRetries": 0,
+            "initialDelaySeconds": 0
+          },
+          "schemaVersion": 10,
+          "executor": {
+            "agentCli": "official/ora-space.opencode",
+            "modelId": "magpie/group/dynamic"
+          },
+          "prompt": "更新仓库里的两份报告：把 reports/summary.md 重写为一份简短的验收摘要（3 行以内），把 reports/kept.md 重写为保留项列表（2 条）。先用宿主工具 ora_declare_workflow_checklist 声明这两份文件为交付物（path 分别为 reports/summary.md 与 reports/kept.md，mustChange 均为 true），再直接编辑这两个文件；不要创建其他文件，不要 commit。编辑完成后结束回合，等待人工确认。",
+          "interactive": true,
+          "completionSignal": "agent",
+          "autoAcceptAgentCompletion": false,
+          "completion": {
+            "checklist": true
+          }
+        }
+      }
+    },
+    {
+      "id": "output",
+      "type": "workflow",
+      "position": {
+        "x": 0,
+        "y": 240
+      },
+      "data": {
+        "kind": "output",
+        "title": "交付"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-start-writer",
+      "source": "start",
+      "target": "writer"
+    },
+    {
+      "id": "e-writer-output",
+      "source": "writer",
+      "target": "output"
+    }
+  ]
+}

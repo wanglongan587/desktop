@@ -1,0 +1,80 @@
+[package]
+name = "ora-backend"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "ora_backend"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[features]
+# Enables the per-instance E2E seam in the shared agent runtime. Production opens the Backend
+# without this feature, so the fixed inactivity schedule remains the only behavior.
+test-support = ["ora-agent-runtime/test-support", "tokio/macros"]
+
+[dependencies]
+agent-client-protocol-schema = { workspace = true }
+gitlancer = { workspace = true }
+ora-acp = { workspace = true }
+ora-agent-runtime = { workspace = true }
+ora-application = { workspace = true }
+ora-contracts = { workspace = true }
+ora-db = { workspace = true }
+ora-domain = { workspace = true }
+ora-fs = { workspace = true }
+ora-history = { workspace = true }
+ora-logging = { workspace = true }
+ora-plugin-asset = { workspace = true }
+ora-plugin-config = { workspace = true }
+ora-plugin-manifest = { workspace = true }
+ora-plugin-lifecycle = { workspace = true }
+ora-plugin-manager = { workspace = true }
+ora-plugin-protocol = { workspace = true }
+ora-plugin-runtime = { workspace = true }
+ora-plugin-registry = { workspace = true }
+ora-process = { workspace = true }
+ora-runtime-settings = { workspace = true }
+ora-scheduler = { workspace = true }
+ora-session-store = { workspace = true }
+ora-skill-package = { workspace = true }
+ora-utils = { workspace = true, features = ["http-reqwest", "mcp"] }
+ora-user-config = { workspace = true }
+futures = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+similar = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = true }
+chrono-tz = { workspace = true }
+chrono = { workspace = true }
+cron = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "rt", "sync", "time"] }
+tokio-util = { workspace = true, features = ["rt"] }
+tracing = { workspace = true }
+uuid = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+ora-agent-runtime = { workspace = true, features = ["test-support"] }
+ora-application = { workspace = true, features = ["test-support"] }
+ora-db = { workspace = true, features = ["test-support"] }
+rusqlite = { workspace = true }
+pretty_assertions = { workspace = true }
+ora-plugin-manifest = { workspace = true }
+ora-test-support = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+tracing-subscriber = { workspace = true }
+zip = { workspace = true }
+
+# Harness-free test binary that also acts as the copied agent-CLI launch probe for the
+# backend resume-command entry point.
+[[test]]
+name = "resume_launch_probe"
+path = "tests/resume_launch_probe.rs"
+harness = false

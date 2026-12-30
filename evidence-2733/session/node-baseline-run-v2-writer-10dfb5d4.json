@@ -1,0 +1,1 @@
+{"version":3,"scope":"full","files":{"reports/kept.md":"# 保留项\n\n1. 现有提交历史保持不变（最新为 `ffa72f3 init: placeholder reports`），本次未 commit。\n2. `reports/` 目录仅保留 `summary.md` 与 `kept.md` 两个文件，不新增其他文件。\n","reports/summary.md":"# 验收摘要\n\n- `reports/summary.md` 与 `reports/kept.md` 已按本步骤要求重写，替换了初始占位内容。\n- 未新增其他文件，未执行 commit；工作区仅有这两处改动。\n- 待人工确认后进入\"交付\"。\n"},"ignored":[]}

@@ -1,0 +1,43 @@
+[package]
+name = "ora-session-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "ora_session_store"
+path = "src/lib.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+# Match ora-db's feature set so SQLite is compiled in instead of linking a system library.
+rusqlite = { workspace = true, features = ["bundled", "functions"] }
+ora-logging = { workspace = true }
+ora-utils = { path = "../utils", default-features = false }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+time = { workspace = true }
+tracing = { workspace = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { workspace = true, features = ["Win32_Security", "Win32_Security_Authorization"] }
+
+[dev-dependencies]
+# `hooks` exposes the progress handler used by OpenCode's read-cost regression test.
+rusqlite = { workspace = true, features = ["hooks"] }
+pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+# Harness-free test binary that also acts as the copied agent-CLI launch probe.
+[[test]]
+name = "launch_probe"
+path = "tests/launch_probe.rs"
+harness = false

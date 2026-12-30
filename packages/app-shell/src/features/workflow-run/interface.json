@@ -1,0 +1,26 @@
+{
+  "owner": "Workflow execution UI",
+  "modules": {
+    "./worktree-holder-links": {
+      "exports": ["WorktreeHolderLinks"],
+      "purpose": "The Desktop update confirmation navigates to the same live work holders as recovery dialogs."
+    },
+    "./run-workflow-dialog": {
+      "exports": ["RunWorkflowDialog"],
+      "purpose": "Workspace dialogs compose the run launch interaction."
+    },
+    "./run-status-style": {
+      "exports": ["runStatusTone"],
+      "purpose": "The workspace sidebar reuses Theater run status colours on tree dots."
+    },
+    "./workflow-run-workspace": {
+      "exports": ["WorkflowRunWorkspace"],
+      "purpose": "Workspace hosts run execution through its top-level view."
+    },
+    "./translations": {
+      "exports": ["workflowRunTranslations"],
+      "purpose": "The single i18n composition loads this feature's pure resource bundle.",
+      "kind": "resources"
+    }
+  }
+}

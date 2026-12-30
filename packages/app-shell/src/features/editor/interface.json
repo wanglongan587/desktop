@@ -1,0 +1,33 @@
+{
+  "owner": "Composer editing interface",
+  "modules": {
+    "./composer-editor": {
+      "exports": ["ComposerEditor", "ComposerEditorHandle"],
+      "purpose": "Chat, workflow prompts and human follow-ups share the composer editing surface."
+    },
+    "./composer-query": {
+      "exports": [
+        "ComposerQueryState",
+        "EMPTY_COMPOSER_QUERY",
+        "queryStateFromText",
+        "queryStatesEqual"
+      ],
+      "purpose": "Chat owns suggestions while the editor owns query-state interpretation."
+    },
+    "./text-edit-context-menu": {
+      "exports": [
+        "TextEditContextMenu",
+        "forcePlainTextClipboard",
+        "selectElementContents",
+        "serializeSelectionPlainText",
+        "writeClipboardText"
+      ],
+      "purpose": "Reusable text and image editing context menu shared across chat, transcript, and composer."
+    },
+    "./translations": {
+      "exports": ["editorTranslations"],
+      "purpose": "Shared editing action resources for the single application i18n composition.",
+      "kind": "resources"
+    }
+  }
+}

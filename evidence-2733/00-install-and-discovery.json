@@ -1,0 +1,854 @@
+{
+  "available": {
+    "updatedAt": 1798604040,
+    "plugins": [
+      {
+        "updateStatus": "not_installed",
+        "id": "official/mattpocock.skills",
+        "name": "mattpocock.skills",
+        "title": "Matt Pocock Skills",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.3.1",
+        "description": "Matt Pocock's skills for real engineering",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/ora-space.claude",
+        "name": "ora-space.claude",
+        "title": "Claude Code",
+        "kind": "agent",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "0.4.18",
+        "description": "Ora Space Claude Code Agent",
+        "logo": {
+          "variant": "universal",
+          "url": "http://ora-plugin.localhost/logo/registry/official/ora-space.claude/universal.svg"
+        },
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/ora-space.codex",
+        "name": "ora-space.codex",
+        "title": "Codex",
+        "kind": "agent",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "0.3.14",
+        "description": "Ora Space Codex Agent",
+        "logo": {
+          "variant": "themed",
+          "light": "http://ora-plugin.localhost/logo/registry/official/ora-space.codex/light.webp",
+          "dark": "http://ora-plugin.localhost/logo/registry/official/ora-space.codex/dark.webp"
+        },
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/ora-space.huawei-agent-center",
+        "name": "ora-space.huawei-agent-center",
+        "title": "Huawei Agent Center",
+        "kind": "webview",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "0.1.0",
+        "description": "Ora Space Huawei Agent Center surface",
+        "logo": {
+          "variant": "universal",
+          "url": "http://ora-plugin.localhost/logo/registry/official/ora-space.huawei-agent-center/universal.svg"
+        },
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/ora-space.opencode",
+        "name": "ora-space.opencode",
+        "title": "OpenCode",
+        "kind": "agent",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "0.7.0-opencode2.2",
+        "description": "Ora Space OpenCode Agent",
+        "logo": {
+          "variant": "themed",
+          "light": "http://ora-plugin.localhost/logo/registry/official/ora-space.opencode/light.svg",
+          "dark": "http://ora-plugin.localhost/logo/registry/official/ora-space.opencode/dark.svg"
+        },
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/ora-space.skillhub",
+        "name": "ora-space.skillhub",
+        "title": "SkillHub",
+        "kind": "webview",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "0.1.0",
+        "description": "Ora Space SkillHub surface",
+        "logo": {
+          "variant": "universal",
+          "url": "http://ora-plugin.localhost/logo/registry/official/ora-space.skillhub/universal.svg"
+        },
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/ora-space.tavily-search",
+        "name": "ora-space.tavily-search",
+        "title": "Tavily",
+        "kind": "mcp",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "0.1.0",
+        "description": "Tavily web search MCP over Streamable HTTP",
+        "logo": {
+          "variant": "universal",
+          "url": "http://ora-plugin.localhost/logo/registry/official/ora-space.tavily-search/universal.svg"
+        },
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/ora-space.workflow-examples",
+        "name": "ora-space.workflow-examples",
+        "title": "Workflow Examples",
+        "kind": "workflow",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "0.1.0",
+        "description": "Official Ora workflow examples: a minimal default-slot agent and a named executor slot.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.archify",
+        "name": "top-skills.archify",
+        "title": "Archify",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Create validated architecture, sequence, lifecycle, ERD, class, workflow, and other diagrams as standalone interactive HTML. From tt-a1i/archify.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.brainstorming",
+        "name": "top-skills.brainstorming",
+        "title": "Brainstorming",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Structured discovery before creative work: clarify the goal, compare approaches, and get design approval before implementation. From obra/superpowers.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.caveman",
+        "name": "top-skills.caveman",
+        "title": "Caveman",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Terse caveman voice that keeps every technical fact while removing filler and reducing output tokens. From JuliusBrussee/caveman.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.code-review-and-quality",
+        "name": "top-skills.code-review-and-quality",
+        "title": "Code Review and Quality",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Multi-axis code review before merge, covering correctness, design, tests, security, performance, and maintainability. From addyosmani/agent-skills.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.copywriting",
+        "name": "top-skills.copywriting",
+        "title": "Copywriting",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Write, rewrite, or improve marketing copy for homepages, landing pages, pricing pages, feature pages, and product pages. From coreyhaines31/marketingskills.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.diagram-design",
+        "name": "top-skills.diagram-design",
+        "title": "Diagram Design",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Editorial HTML/SVG diagram design across architecture, flow, sequence, lifecycle, data, charts, and many other diagram types. From cathrynlavery/diagram-design.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.humanizer",
+        "name": "top-skills.humanizer",
+        "title": "Humanizer",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Rewrite AI-generated prose into natural, varied writing while preserving facts and intent. From blader/humanizer.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.impeccable",
+        "name": "top-skills.impeccable",
+        "title": "Impeccable",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Frontend design and UX quality workflow for shaping, reviewing, polishing, hardening, animating, and documenting interfaces. From pbakaus/impeccable.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.ponytail",
+        "name": "top-skills.ponytail",
+        "title": "Ponytail",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Lazy senior developer mode for the smallest complete change, less over-engineering, and a concise human-readable answer. From DietrichGebert/ponytail.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      },
+      {
+        "updateStatus": "not_installed",
+        "id": "official/top-skills.ui-ux-pro-max",
+        "name": "top-skills.ui-ux-pro-max",
+        "title": "UI/UX Pro Max",
+        "kind": "skill",
+        "namespace": "official",
+        "sourceUrl": "https://github.com/ora-space/marketplace",
+        "origin": {
+          "kind": "official"
+        },
+        "version": "1.0.1",
+        "description": "Searchable UI/UX design intelligence for layout, typography, color, motion, accessibility, charts, and 22 technology stacks. From nextlevelbuilder/ui-ux-pro-max-skill.",
+        "logo": null,
+        "packMembers": null,
+        "compatibility": "compatible"
+      }
+    ],
+    "failedSources": []
+  },
+  "installed": [
+    {
+      "id": "official/ora-space.opencode",
+      "namespace": "official",
+      "name": "ora-space.opencode",
+      "displayName": "OpenCode",
+      "version": "0.7.0-opencode2.2",
+      "description": "Ora Space OpenCode Agent",
+      "homepage": "https://github.com/ora-space/opencode-agent",
+      "license": "Apache-2.0",
+      "origin": {
+        "kind": "official"
+      },
+      "kind": "agent",
+      "agentDisplayName": "OpenCode",
+      "logo": {
+        "variant": "themed",
+        "light": "http://ora-plugin.localhost/logo/installed/official/ora-space.opencode/light.svg",
+        "dark": "http://ora-plugin.localhost/logo/installed/official/ora-space.opencode/dark.svg"
+      },
+      "installationValidity": {
+        "validity": "valid"
+      },
+      "configuration": {
+        "state": "not_declared"
+      },
+      "runtime": "starting"
+    }
+  ],
+  "status": {
+    "agentRef": "official/ora-space.opencode",
+    "status": "ready"
+  },
+  "projects": [
+    {
+      "id": "2461cc5c-744f-456d-909e-22c636a392c7",
+      "name": "2733 real opencode ws"
+    }
+  ],
+  "workspaces": [
+    {
+      "id": "82635b2e-44b0-4709-836d-0b92a3fbee17",
+      "projectId": "2461cc5c-744f-456d-909e-22c636a392c7",
+      "kind": "main",
+      "lifecycle": "active",
+      "directory": {
+        "kind": "present",
+        "git": "repository"
+      }
+    }
+  ],
+  "discovery": {
+    "models": [
+      {
+        "id": "opencode/big-pickle",
+        "displayName": "OpenCode/Big Pickle",
+        "default": false
+      },
+      {
+        "id": "opencode/deepseek-v4.1-flash-free",
+        "displayName": "OpenCode/DeepSeek V4.1 Flash 1214 Free",
+        "default": false
+      },
+      {
+        "id": "opencode/flint-v1.1-free",
+        "displayName": "OpenCode/Flint 1.1 Free",
+        "default": false
+      },
+      {
+        "id": "opencode/hy4-flash-free",
+        "displayName": "OpenCode/Hy4.1 flash Free",
+        "default": false
+      },
+      {
+        "id": "opencode/iceman-free",
+        "displayName": "OpenCode/Iceman Free",
+        "default": false
+      },
+      {
+        "id": "opencode/mimo-v2.6-flash-free",
+        "displayName": "OpenCode/MiMo-V2.6-Flash Free",
+        "default": false
+      },
+      {
+        "id": "opencode/muse-ember-1.1-free",
+        "displayName": "OpenCode/Muse Ember 1.1 Free",
+        "default": false
+      },
+      {
+        "id": "opencode/nemotron-3.5-lightning-free",
+        "displayName": "OpenCode/Nemotron 3.5 Lightning Free",
+        "default": false
+      },
+      {
+        "id": "opencode/nemotron-3.5-super-vl-free",
+        "displayName": "OpenCode/Nemotron 3.5 Super VL Free",
+        "default": false
+      },
+      {
+        "id": "magpie/group/dynamic",
+        "displayName": "magpie/动态承接 · routing group",
+        "default": true
+      },
+      {
+        "id": "magpie/blue/baidu/glm-5.3",
+        "displayName": "magpie/Baidu GLM 5.3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/baidu/glm-5.4",
+        "displayName": "magpie/Baidu GLM 5.4 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/dashscope/glm-5.3",
+        "displayName": "magpie/DashScope GLM 5.3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/deepseek-v4-flash",
+        "displayName": "magpie/DeepSeek V4 Flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/deepseek-v4-pro",
+        "displayName": "magpie/DeepSeek V4 Pro · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/volcengine/deepseek-v4.1-flash",
+        "displayName": "magpie/DeepSeek V4.1 Flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/dashscope/deepseek-v4.1-flash",
+        "displayName": "magpie/DeepSeek V4.1 Flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/tencent/deepseek-v4.1-flash",
+        "displayName": "magpie/DeepSeek V4.1 Flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/baidu/deepseek-v4.1-flash",
+        "displayName": "magpie/DeepSeek V4.1 Flash (Baidu) · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/jiahao/deepseek-v4.1-flash-1214",
+        "displayName": "magpie/DeepSeek V4.1 Flash 1214 · jiahao",
+        "default": false
+      },
+      {
+        "id": "magpie/jiahao2/deepseek-v4.1-flash-1214",
+        "displayName": "magpie/DeepSeek V4.1 Flash 1214 · jiahao2",
+        "default": false
+      },
+      {
+        "id": "magpie/auto/deepseek-v4.1-flash-1214",
+        "displayName": "magpie/DeepSeek V4.1 Flash 1214 · routing group",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/doubao-seed-2.1-pro",
+        "displayName": "magpie/Doubao Seed 2.1 Pro · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/glm-5.2",
+        "displayName": "magpie/GLM-5.2 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/glm-5.3-flash",
+        "displayName": "magpie/GLM-5.3-Flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/jiahao/glm-5.4",
+        "displayName": "magpie/GLM-5.4 · jiahao",
+        "default": false
+      },
+      {
+        "id": "magpie/jiahao2/glm-5.4",
+        "displayName": "magpie/GLM-5.4 · jiahao2",
+        "default": false
+      },
+      {
+        "id": "magpie/auto/glm-5.4",
+        "displayName": "magpie/GLM-5.4 · routing group",
+        "default": false
+      },
+      {
+        "id": "magpie/codex/gpt-6.2-sol",
+        "displayName": "magpie/GPT-6.2 Sol · ChatGPT",
+        "default": false
+      },
+      {
+        "id": "magpie/codex/gpt-6.3-astra",
+        "displayName": "magpie/GPT-6.3 Astra · ChatGPT",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/hy3",
+        "displayName": "magpie/Hy3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/hy4",
+        "displayName": "magpie/Hy4 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/hy4-flash",
+        "displayName": "magpie/Hy4 flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/kimi-k2.7-code",
+        "displayName": "magpie/Kimi K2.7 Code · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/kimi-k3",
+        "displayName": "magpie/Kimi K3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/tencent/kimi-k3",
+        "displayName": "magpie/Kimi K3 (Tencent) · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/baidu/kimi-k3.1-pro",
+        "displayName": "magpie/Kimi K3.1 Pro (Baidu) · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/dashscope/kimi-k3.1-pro",
+        "displayName": "magpie/Kimi K3.1 Pro (DashScope) · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/moonshot/kimi-k3.1-pro",
+        "displayName": "magpie/Kimi K3.1 Pro (Moonshot) · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/tencent/kimi-k3.1-pro",
+        "displayName": "magpie/Kimi K3.1 Pro (Tencent) · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/MiniMax-M3",
+        "displayName": "magpie/MiniMax-M3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/MiniMax-M3.1-Flash",
+        "displayName": "magpie/MiniMax-M3.1-Flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/MiniMax-M4",
+        "displayName": "magpie/MiniMax-M4 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/qwen3.7-max",
+        "displayName": "magpie/Qwen3.7 Max · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/qwen3.7-plus",
+        "displayName": "magpie/Qwen3.7 Plus · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/qwen3.8-flash",
+        "displayName": "magpie/Qwen3.8 Flash · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/qwen3.8-max",
+        "displayName": "magpie/Qwen3.8 Max · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/qwen4-max",
+        "displayName": "magpie/Qwen4 Max · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/jiahao/qwen4-max",
+        "displayName": "magpie/Qwen4 Max · jiahao",
+        "default": false
+      },
+      {
+        "id": "magpie/jiahao2/qwen4-max",
+        "displayName": "magpie/Qwen4 Max · jiahao2",
+        "default": false
+      },
+      {
+        "id": "magpie/auto/qwen4-max",
+        "displayName": "magpie/Qwen4 Max · routing group",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/tencent/glm-5.3",
+        "displayName": "magpie/Tencent GLM 5.3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/tencent/glm-5.4",
+        "displayName": "magpie/Tencent GLM 5.4 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/volcengine/glm-5.3",
+        "displayName": "magpie/Volcengine GLM 5.3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/volcengine/glm-5.4",
+        "displayName": "magpie/Volcengine GLM 5.4 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/zhipu/glm-5.3",
+        "displayName": "magpie/Zhipu GLM 5.3 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "magpie/blue/zhipu/glm-5.4",
+        "displayName": "magpie/Zhipu GLM 5.4 · 本人blue",
+        "default": false
+      },
+      {
+        "id": "bluezone/deepseek-v4-flash",
+        "displayName": "Bluezone Gateway/DeepSeek V4 Flash",
+        "default": false
+      },
+      {
+        "id": "bluezone/deepseek-v4-pro",
+        "displayName": "Bluezone Gateway/DeepSeek V4 Pro",
+        "default": false
+      },
+      {
+        "id": "bluezone/deepseek-v4.1-flash",
+        "displayName": "Bluezone Gateway/DeepSeek V4.1 Flash",
+        "default": false
+      },
+      {
+        "id": "bluezone/volcengine/deepseek-v4.1-flash",
+        "displayName": "Bluezone Gateway/DeepSeek V4.1 Flash (1017)",
+        "default": false
+      },
+      {
+        "id": "bluezone/doubao-seed-2.1-pro",
+        "displayName": "Bluezone Gateway/Doubao Seed 2.1 Pro",
+        "default": false
+      },
+      {
+        "id": "bluezone/glm-5.2",
+        "displayName": "Bluezone Gateway/GLM-5.2",
+        "default": false
+      },
+      {
+        "id": "bluezone/glm-5.3",
+        "displayName": "Bluezone Gateway/GLM-5.3 (Auto)",
+        "default": false
+      },
+      {
+        "id": "bluezone/volcengine/glm-5.3",
+        "displayName": "Bluezone Gateway/GLM-5.3 (Volcengine)",
+        "default": false
+      },
+      {
+        "id": "bluezone/zhipu/glm-5.3",
+        "displayName": "Bluezone Gateway/GLM-5.3 (Zhipu)",
+        "default": false
+      },
+      {
+        "id": "bluezone/glm-5.3-flash",
+        "displayName": "Bluezone Gateway/GLM-5.3 Flash",
+        "default": false
+      },
+      {
+        "id": "bluezone/hy3",
+        "displayName": "Bluezone Gateway/Hunyuan 3 (Tencent)",
+        "default": false
+      },
+      {
+        "id": "bluezone/kimi-k2.7-code",
+        "displayName": "Bluezone Gateway/Kimi K2.7 Code",
+        "default": false
+      },
+      {
+        "id": "bluezone/kimi-k3",
+        "displayName": "Bluezone Gateway/Kimi K3",
+        "default": false
+      },
+      {
+        "id": "bluezone/tencent/kimi-k3",
+        "displayName": "Bluezone Gateway/Kimi K3 (Tencent)",
+        "default": false
+      },
+      {
+        "id": "bluezone/kimi-k3.1-pro",
+        "displayName": "Bluezone Gateway/Kimi K3.1 Pro",
+        "default": false
+      },
+      {
+        "id": "bluezone/MiniMax-M3",
+        "displayName": "Bluezone Gateway/MiniMax M3",
+        "default": false
+      },
+      {
+        "id": "bluezone/qwen3.7-max",
+        "displayName": "Bluezone Gateway/Qwen 3.7 Max",
+        "default": false
+      },
+      {
+        "id": "bluezone/qwen3.7-plus",
+        "displayName": "Bluezone Gateway/Qwen 3.7 Plus",
+        "default": false
+      },
+      {
+        "id": "bluezone/qwen3.8-flash",
+        "displayName": "Bluezone Gateway/Qwen 3.8 Flash",
+        "default": false
+      },
+      {
+        "id": "bluezone/qwen3.8-max",
+        "displayName": "Bluezone Gateway/Qwen 3.8 Max",
+        "default": false
+      },
+      {
+        "id": "dashscope/glm-5.2",
+        "displayName": "DashScope (百炼)/GLM-5.2 (Aliyun DashScope bailian)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/deepseek-v4-flash",
+        "displayName": "Bluezone Gateway (Anthropic)/DeepSeek V4 Flash (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/deepseek-v4-pro",
+        "displayName": "Bluezone Gateway (Anthropic)/DeepSeek V4 Pro (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/deepseek-v4.1-flash",
+        "displayName": "Bluezone Gateway (Anthropic)/DeepSeek V4.1 Flash (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/doubao-seed-2.1-pro",
+        "displayName": "Bluezone Gateway (Anthropic)/Doubao Seed 2.1 Pro (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/glm-5.2",
+        "displayName": "Bluezone Gateway (Anthropic)/GLM-5.2 (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/glm-5.3",
+        "displayName": "Bluezone Gateway (Anthropic)/GLM-5.3 (Auto, Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/zhipu/glm-5.3",
+        "displayName": "Bluezone Gateway (Anthropic)/GLM-5.3 (Zhipu, Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/glm-5.3-flash",
+        "displayName": "Bluezone Gateway (Anthropic)/GLM-5.3 Flash (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/hy3",
+        "displayName": "Bluezone Gateway (Anthropic)/Hunyuan 3 (Tencent, Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/kimi-k2.7-code",
+        "displayName": "Bluezone Gateway (Anthropic)/Kimi K2.7 Code (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/MiniMax-M3",
+        "displayName": "Bluezone Gateway (Anthropic)/MiniMax M3 (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/qwen3.7-max",
+        "displayName": "Bluezone Gateway (Anthropic)/Qwen 3.7 Max (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/qwen3.7-plus",
+        "displayName": "Bluezone Gateway (Anthropic)/Qwen 3.7 Plus (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/qwen3.8-flash",
+        "displayName": "Bluezone Gateway (Anthropic)/Qwen 3.8 Flash (Anthropic)",
+        "default": false
+      },
+      {
+        "id": "bluezone-anthropic/qwen3.8-max",
+        "displayName": "Bluezone Gateway (Anthropic)/Qwen 3.8 Max (Anthropic)",
+        "default": false
+      }
+    ]
+  }
+}

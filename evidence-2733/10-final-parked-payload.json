@@ -1,0 +1,118 @@
+{
+  "row": {
+    "id": "6e9b7076-2c35-4c65-9ce0-2d67f302660b",
+    "runId": "05787683-cc6b-4162-99c9-19be31726b69",
+    "scopeId": "root:05787683-cc6b-4162-99c9-19be31726b69",
+    "nodeId": "writer",
+    "nodeType": "agent",
+    "sessionId": "2be8ed02-b2d8-433c-a8dc-aa6f190551b1",
+    "status": "pending",
+    "input": "更新仓库里的两份报告：把 reports/summary.md 重写为一份简短的验收摘要（3 行以内），把 reports/kept.md 重写为保留项列表（2 条）。第一步必须先调用宿主工具 ora_declare_workflow_checklist 声明这两份文件为交付物：items 的 path 分别为 reports/summary.md 与 reports/kept.md，mustChange 均为 true。该工具的 attemptToken 参数必须逐字符原样复制 <workflow_checklist> 指令块里给出的 attemptToken 值——即使它看起来像 {{...}} 形式的占位符，也要一字不差地照抄，不要改写、不要换成其他值；<workflow_completion> 块里的 token 属于另一个工具，不能用于声明清单。声明成功后再直接编辑这两个文件；不要创建其他文件，不要 commit。编辑完成后结束回合，等待人工确认。",
+    "output": null,
+    "error": null,
+    "payload": "{\"executorRoute\":{\"requested\":{\"agentCli\":\"official/ora-space.opencode\",\"modelId\":\"magpie/group/dynamic\"},\"reason\":\"explicit\",\"skipped\":[]},\"checkpoint\":\"be3101807f2f31fa8f29310495b5549059bbd8f1\",\"snapshot_id\":\"ad62dde1-e2d5-4ada-871a-bc2b9dd3b7a1\",\"effectiveExecutor\":{\"agentCli\":\"official/ora-space.opencode\",\"modelId\":\"magpie/group/dynamic\"},\"completion\":{\"userSeq\":3,\"turnKey\":{\"userSeq\":3,\"endedSeq\":17},\"stopReason\":\"end_turn\",\"turnOrigin\":\"workflow\",\"parkKind\":\"awaiting_user\",\"blockers\":[{\"kind\":\"turn_unconfirmed\"},{\"kind\":\"agent_confirmation_pending\"}],\"warnings\":[],\"outputDigest\":\"sha256:7bc08a86dafb92b754259ad0b911cba9b1533231b2e1dcbbefd73e2b8289e87c\",\"provisional\":false},\"completionPolicy\":\"agent\",\"agentSignal\":{\"signalId\":\"42be2d93-5977-4463-9c89-760134bebf59\",\"requestedAt\":1798607037388,\"turnKey\":{\"userSeq\":3,\"endedSeq\":17}},\"autoAcceptAgentCompletion\":false,\"deliverableChecklist\":{\"current\":{\"revision\":1,\"declarationId\":\"05d584e0-572a-4c96-be19-0c43139d5458\",\"attemptId\":\"401d5be5-5003-48a3-89b8-349237e61e7b\",\"turnKey\":{\"userSeq\":3,\"endedSeq\":17},\"declaredAt\":1798607041403,\"digest\":\"sha256:ebbeb888eaaef61f94777ca61a6138e732135566a07dde1af9d5c7623b24a6df\",\"items\":[{\"path\":\"reports/kept.md\",\"mustChange\":true,\"description\":\"保留项列表，2 条\"},{\"path\":\"reports/summary.md\",\"mustChange\":true,\"description\":\"验收摘要，3 行以内\"}]},\"confirmation\":null,\"observation\":{\"revision\":1,\"turnKey\":{\"userSeq\":3,\"endedSeq\":17},\"undecidablePaths\":[]}}}",
+    "iteration": null,
+    "startedAt": 1798607004215,
+    "finishedAt": null,
+    "createdAt": 1798607004215,
+    "updatedAt": 1798607041701
+  },
+  "payload": {
+    "executorRoute": {
+      "requested": {
+        "agentCli": "official/ora-space.opencode",
+        "modelId": "magpie/group/dynamic"
+      },
+      "reason": "explicit",
+      "skipped": []
+    },
+    "checkpoint": "be3101807f2f31fa8f29310495b5549059bbd8f1",
+    "snapshot_id": "ad62dde1-e2d5-4ada-871a-bc2b9dd3b7a1",
+    "effectiveExecutor": {
+      "agentCli": "official/ora-space.opencode",
+      "modelId": "magpie/group/dynamic"
+    },
+    "completion": {
+      "userSeq": 3,
+      "turnKey": {
+        "userSeq": 3,
+        "endedSeq": 17
+      },
+      "stopReason": "end_turn",
+      "turnOrigin": "workflow",
+      "parkKind": "awaiting_user",
+      "blockers": [
+        {
+          "kind": "turn_unconfirmed"
+        },
+        {
+          "kind": "agent_confirmation_pending"
+        }
+      ],
+      "warnings": [],
+      "outputDigest": "sha256:7bc08a86dafb92b754259ad0b911cba9b1533231b2e1dcbbefd73e2b8289e87c",
+      "provisional": false
+    },
+    "completionPolicy": "agent",
+    "agentSignal": {
+      "signalId": "42be2d93-5977-4463-9c89-760134bebf59",
+      "requestedAt": 1798607037388,
+      "turnKey": {
+        "userSeq": 3,
+        "endedSeq": 17
+      }
+    },
+    "autoAcceptAgentCompletion": false,
+    "deliverableChecklist": {
+      "current": {
+        "revision": 1,
+        "declarationId": "05d584e0-572a-4c96-be19-0c43139d5458",
+        "attemptId": "401d5be5-5003-48a3-89b8-349237e61e7b",
+        "turnKey": {
+          "userSeq": 3,
+          "endedSeq": 17
+        },
+        "declaredAt": 1798607041403,
+        "digest": "sha256:ebbeb888eaaef61f94777ca61a6138e732135566a07dde1af9d5c7623b24a6df",
+        "items": [
+          {
+            "path": "reports/kept.md",
+            "mustChange": true,
+            "description": "保留项列表，2 条"
+          },
+          {
+            "path": "reports/summary.md",
+            "mustChange": true,
+            "description": "验收摘要，3 行以内"
+          }
+        ]
+      },
+      "confirmation": null,
+      "observation": {
+        "revision": 1,
+        "turnKey": {
+          "userSeq": 3,
+          "endedSeq": 17
+        },
+        "undecidablePaths": []
+      }
+    }
+  },
+  "run": {
+    "id": "05787683-cc6b-4162-99c9-19be31726b69",
+    "workspaceId": "82635b2e-44b0-4709-836d-0b92a3fbee17",
+    "workflowId": "49ccbde5-b107-443a-905f-47a2460cabcb",
+    "snapshotId": "ad62dde1-e2d5-4ada-871a-bc2b9dd3b7a1",
+    "name": "2733 真实 OpenCode 清单验收（final）",
+    "status": "awaitingInput",
+    "state": "{\"current_nodes\":[\"writer\"]}",
+    "input": null,
+    "output": null,
+    "error": null,
+    "startedAt": 1798607004210,
+    "finishedAt": null,
+    "createdAt": 1798607003953,
+    "updatedAt": 1798607004215
+  },
+  "elapsed": 38472
+}

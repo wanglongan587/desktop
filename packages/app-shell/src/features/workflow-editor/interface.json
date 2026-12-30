@@ -1,0 +1,74 @@
+{
+  "owner": "Workflow definition editing",
+  "modules": {
+    "./workflow-stage-context": {
+      "exports": ["useStageDimmed", "useStageSurfaceColor"],
+      "purpose": "The run overview dims nodes outside the selected stage and reuses the editor's stage surface color without changing the execution graph."
+    },
+    "./workflow-stage-navigation": {
+      "exports": ["StageProvider", "StageNavigation", "StageBadge"],
+      "purpose": "The run overview reuses the editor’s read-only stage navigation and node marks."
+    },
+    "./workflow-stages": {
+      "exports": ["readStages"],
+      "purpose": "The run projection reads the same optional layout and ignores malformed foreign assignments."
+    },
+    "./run-node-config-form": {
+      "exports": [
+        "RunNodeConfigForm",
+        "RunNodeConfigFormProps",
+        "RunNodeConfig"
+      ],
+      "purpose": "The run view edits execution-scoped configuration and receives validated changes for preview."
+    },
+    "./workflow-editor": {
+      "exports": ["WorkflowEditor"],
+      "purpose": "Workspace hosts the definition editor through its top-level view."
+    },
+    "./workflow-editor-list": {
+      "exports": ["WorkflowEditorList"],
+      "purpose": "Workspace sidebar places the editor-owned definition list."
+    },
+    "./workflow-editor-store": {
+      "exports": ["useWorkflowEditorStore", "useWorkflowEditorRenderRecovery"],
+      "purpose": "Sidebar and shell integration tests coordinate editor selection; the workspace boundary observes editor-owned render recovery. Persisted definitions remain state/data owned."
+    },
+    "./workflow-transfer": {
+      "exports": [
+        "collectWorkflowDependencies",
+        "workflowDependencyKey",
+        "WorkflowDependency",
+        "WorkflowDependencyFix"
+      ],
+      "purpose": "Settings resolves the plugin dependencies of the workflows an imported package carries with the same rules the editor's import preview uses, so both import entries agree."
+    },
+    "./imported-workflow-dependencies": {
+      "exports": ["ImportedWorkflowDependencies"],
+      "purpose": "Settings renders an imported package's workflow dependencies with the same list, statuses, node usage, and install entries as the editor import preview, and lets the editor-owned rules replace a missing local Skill."
+    },
+    "./workflow-skill-digest": {
+      "exports": ["storedWorkflowSkillDigests", "LocalSkillDigests"],
+      "purpose": "The import report carries the author's local Skill digests from each created graph to the editor-owned comparison."
+    },
+    "./translations": {
+      "exports": ["workflowEditorTranslations"],
+      "purpose": "The single i18n composition loads this feature's pure resource bundle.",
+      "kind": "resources"
+    },
+    "./workflow-skill-reference": {
+      "exports": [
+        "localSkillNameForReference",
+        "resolveWorkflowSkill",
+        "unresolvedWorkflowSkillLabel",
+        "workflowSkillLabel",
+        "workflowSkillNameAndSource",
+        "workflowSkillInstallQuery"
+      ],
+      "purpose": "The run inspector and Settings use the editor-owned workflow Skill reference rules, source labels, and the name-and-source text that leaves out a status shown as its own badge."
+    },
+    "./workflow-skill-status-badge": {
+      "exports": ["WorkflowSkillStatusBadge"],
+      "purpose": "The run view shows a Skill's problem state as the same badge the editor uses, so a long name or source cannot truncate the status away."
+    }
+  }
+}

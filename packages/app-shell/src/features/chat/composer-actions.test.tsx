@@ -1,0 +1,350 @@
+import { render } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { appI18n } from "../../i18n/i18n-instance";
+import { AgentCommandIcon } from "./agent-command-icons.tsx";
+import { agentCommandIconName } from "./agent-command-icon-name";
+import { ComposerActionMenu } from "./composer-action-menu";
+
+vi.mock("../../state/hooks/use-installed-plugins", () => ({
+  usePluginSourceName: () => () => "local",
+}));
+import {
+  ancestorDirectories,
+  buildComposerFileActions,
+  buildComposerActions,
+  fileBasename,
+  fileParentPath,
+  filterComposerActions,
+  MAX_COMPOSER_FILE_ACTIONS,
+  mentionEntriesFromDirectoryListing,
+  mentionEntriesFromFileSearch,
+  rankComposerMentionEntries,
+  mentionRelevanceScore,
+  takeComposerFilePaths,
+  visibleComposerActions,
+} from "./composer-actions";
+
+void appI18n;
+
+describe("takeComposerFilePaths", () => {
+  it("stops after the menu cap without requiring a full array first", () => {
+    function* infinitePaths() {
+      let index = 0;
+      for (;;) {
+        yield `src/file-${index}.ts`;
+        index += 1;
+      }
+    }
+    expect(takeComposerFilePaths(infinitePaths())).toEqual(
+      Array.from(
+        { length: MAX_COMPOSER_FILE_ACTIONS },
+        (_, index) => `src/file-${index}.ts`,
+      ),
+    );
+  });
+});
+
+describe("mentionEntriesFromDirectoryListing", () => {
+  it("ranks empty-query hits as directories first, then A–Z by basename", () => {
+    expect(
+      rankComposerMentionEntries(
+        mentionEntriesFromDirectoryListing([
+          { path: "README.md", kind: "file" },
+          { path: "src", kind: "directory" },
+          { path: "packages", kind: "directory" },
+          { path: "app.ts", kind: "file" },
+        ]),
+        "",
+      ),
+    ).toEqual([
+      { path: "packages", kind: "directory" },
+      { path: "src", kind: "directory" },
+      { path: "app.ts", kind: "file" },
+      { path: "README.md", kind: "file" },
+    ]);
+  });
+});
+
+describe("mentionRelevanceScore", () => {
+  it("matches Windows-style queries against slash-normalized paths", () => {
+    expect(
+      mentionRelevanceScore(
+        { path: "src/utils/index.ts", kind: "file" },
+        "src\\utils",
+      ),
+    ).toBeGreaterThan(0);
+  });
+});
+
+describe("rankComposerMentionEntries", () => {
+  it("prefers basename matches over weak path hits, without burying files under every folder", () => {
+    expect(
+      rankComposerMentionEntries(
+        [
+          { path: "vendor/legacy-app/readme.md", kind: "file" },
+          { path: "packages", kind: "directory" },
+          { path: "src/app.ts", kind: "file" },
+          { path: "packages/app-shell", kind: "directory" },
+        ],
+        "app",
+      ).map((entry) => entry.path),
+    ).toEqual([
+      "packages/app-shell",
+      "src/app.ts",
+      "vendor/legacy-app/readme.md",
+      "packages",
+    ]);
+  });
+
+  it("still surfaces a late strong basename match beyond the old early pool", () => {
+    const earlyNoise = Array.from({ length: 250 }, (_, index) => ({
+      path: `noise/file-${index}.ts`,
+      kind: "file" as const,
+    }));
+    expect(
+      rankComposerMentionEntries(
+        [...earlyNoise, { path: "src/app.ts", kind: "file" }],
+        "app",
+      )[0],
+    ).toEqual({ path: "src/app.ts", kind: "file" });
+  });
+});
+
+describe("mentionEntriesFromFileSearch", () => {
+  it("includes matching ancestor directories and ranks them with files", () => {
+    expect(
+      rankComposerMentionEntries(
+        mentionEntriesFromFileSearch(
+          [
+            { kind: "file", path: "packages/ui/button.tsx" },
+            { kind: "file", path: "packages/app-shell/composer.tsx" },
+          ],
+          "pack",
+        ),
+        "pack",
+      ),
+    ).toEqual([
+      { path: "packages", kind: "directory" },
+      { path: "packages/app-shell", kind: "directory" },
+      { path: "packages/ui", kind: "directory" },
+      { path: "packages/ui/button.tsx", kind: "file" },
+      { path: "packages/app-shell/composer.tsx", kind: "file" },
+    ]);
+  });
+
+  it("omits ancestors that do not match the query", () => {
+    expect([
+      ...mentionEntriesFromFileSearch(
+        [{ kind: "file", path: "src/app.ts" }],
+        "app",
+      ),
+    ]).toEqual([{ path: "src/app.ts", kind: "file" }]);
+  });
+});
+
+describe("ancestorDirectories", () => {
+  it("returns root-first parents", () => {
+    expect(ancestorDirectories("a/b/c.ts")).toEqual(["a", "a/b"]);
+    expect(ancestorDirectories("c.ts")).toEqual([]);
+  });
+});
+
+describe("buildComposerFileActions", () => {
+  it("uses basename labels and parent-path descriptions", () => {
+    expect(
+      buildComposerFileActions([
+        { path: "src/app.ts", kind: "file" },
+        { path: "README.md", kind: "file" },
+        { path: "src", kind: "directory" },
+      ]),
+    ).toEqual([
+      {
+        id: "file:src/app.ts",
+        group: "files",
+        label: "app.ts",
+        description: "src",
+        path: "src/app.ts",
+        entryKind: "file",
+      },
+      {
+        id: "file:README.md",
+        group: "files",
+        label: "README.md",
+        description: ".",
+        path: "README.md",
+        entryKind: "file",
+      },
+      {
+        id: "file:src",
+        group: "files",
+        label: "src",
+        description: ".",
+        path: "src",
+        entryKind: "directory",
+      },
+    ]);
+  });
+
+  it("dedupes paths and caps the action list", () => {
+    const entries = Array.from(
+      { length: MAX_COMPOSER_FILE_ACTIONS + 5 },
+      (_, index) => ({
+        path: `pkg/file-${index}.ts`,
+        kind: "file" as const,
+      }),
+    );
+    entries.push({ path: "pkg/file-0.ts", kind: "file" });
+    const actions = buildComposerFileActions(entries);
+    expect(actions).toHaveLength(MAX_COMPOSER_FILE_ACTIONS);
+    expect(
+      new Set(
+        actions.flatMap((action) =>
+          action.group === "files" ? [action.path] : [],
+        ),
+      ).size,
+    ).toBe(MAX_COMPOSER_FILE_ACTIONS);
+  });
+});
+
+describe("file path helpers", () => {
+  it("splits basenames and parents across separators", () => {
+    expect(fileBasename("a/b\\c.ts")).toBe("c.ts");
+    expect(fileParentPath("a/b/c.ts")).toBe("a/b");
+    expect(fileParentPath("c.ts")).toBe(".");
+  });
+});
+
+describe("filterComposerActions", () => {
+  it("matches file actions by full path as well as label", () => {
+    const actions = buildComposerFileActions([
+      { path: "packages/app-shell/composer.tsx", kind: "file" },
+      { path: "apps/desktop/main.rs", kind: "file" },
+    ]);
+    expect(
+      filterComposerActions(actions, "app-shell").flatMap((action) =>
+        action.group === "files" ? [action.path] : [],
+      ),
+    ).toEqual(["packages/app-shell/composer.tsx"]);
+  });
+});
+
+describe("visibleComposerActions", () => {
+  it("does not collapse the files group", () => {
+    const files = buildComposerFileActions(
+      Array.from({ length: 12 }, (_, index) => ({
+        path: `src/file-${index}.ts`,
+        kind: "file" as const,
+      })),
+    );
+    expect(visibleComposerActions(files, new Set())).toHaveLength(12);
+  });
+});
+
+describe("agent command icons", () => {
+  it.each([
+    ["plan", "list-details"],
+    ["mcp", "plug-connected"],
+    ["skills", "tool"],
+    ["status", "activity"],
+    ["review", "clipboard-check"],
+    ["review-branch", "git-branch"],
+    ["review-commit", "git-commit"],
+    ["compact", "layout-list"],
+    ["goal", "target"],
+    ["rename", "edit"],
+    ["logout", "logout"],
+    ["$circus", "topology-star"],
+    ["$computer-use:computer-use", "device-desktop"],
+    ["$documents:documents", "file-text"],
+    ["$pdf:pdf", "file-type-pdf"],
+    ["$plan:plan", "map"],
+    ["$presentations:Presentations", "presentation"],
+    ["$spreadsheets:Spreadsheets", "table"],
+    ["$spreadsheets:excel-live-control", "file-spreadsheet"],
+    ["$template-creator:template-creator", "template"],
+    ["$visualize:visualize", "chart-dots-3"],
+    ["$imagegen", "photo"],
+    ["$openai-docs", "book"],
+    ["$review-agent", "clipboard-search"],
+    ["$skill-creator", "sparkles"],
+    ["$skill-installer", "download"],
+    ["unknown", "bolt"],
+    ["constructor", "bolt"],
+    ["toString", "bolt"],
+  ])("renders the %s Tabler icon", (commandName, iconName) => {
+    const { container } = render(
+      <AgentCommandIcon commandName={commandName} className="size-4" />,
+    );
+
+    expect(container.querySelector("svg")).toHaveClass(
+      `tabler-icon-${iconName}`,
+    );
+  });
+
+  it("maps known command names exactly and safely falls back", () => {
+    expect(
+      ["plan", "mcp", "skills", "status", "review"].map(agentCommandIconName),
+    ).toEqual(["plan", "mcp", "skills", "status", "review"]);
+    expect(agentCommandIconName("skills-extra")).toBe("fallback");
+    expect(agentCommandIconName("constructor")).toBe("fallback");
+    expect(agentCommandIconName("toString")).toBe("fallback");
+  });
+
+  it("keeps command icon wiring distinct from a same-name Skill row", () => {
+    const actions = buildComposerActions({
+      skills: [
+        {
+          id: "skill-review",
+          namespace: "local",
+          name: "review",
+          description: "A Skill with the same name",
+          source: { kind: "local" },
+          availability: "available",
+        },
+      ],
+      commands: [
+        { name: "review", description: "Review changes" },
+        { name: "mystery", description: "Unknown command" },
+      ],
+      roles: [],
+      plugins: [],
+      translatePluginSummary: (key) => key,
+      includeAttachments: false,
+      attachmentLabel: "",
+      attachmentDescription: "",
+    });
+    const { container } = render(
+      <ComposerActionMenu
+        id="integration-menu"
+        actions={actions}
+        activeIndex={0}
+        expandedGroups={new Set(["skills", "commands"])}
+        optionRefs={{ current: [] }}
+        onActiveIndexChange={() => {}}
+        onToggleGroup={() => {}}
+        onSelect={() => {}}
+      />,
+    );
+
+    const reviewRows = Array.from(
+      container.querySelectorAll('[role="option"]'),
+    ).filter((row) => row.textContent?.includes("review"));
+    expect(reviewRows).toHaveLength(2);
+    expect(
+      reviewRows.map((row) => row.querySelector("svg")?.getAttribute("class")),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("tabler-icon-clipboard-check"),
+        expect.stringContaining("tabler-icon-sparkles"),
+      ]),
+    );
+    expect(container.querySelector('[role="option"] svg')).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    const mysteryRow = Array.from(
+      container.querySelectorAll('[role="option"]'),
+    ).find((row) => row.textContent?.includes("mystery"));
+    expect(mysteryRow?.querySelector("svg")).toHaveClass("tabler-icon-bolt");
+  });
+});

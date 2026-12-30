@@ -1,0 +1,18 @@
+{
+  "imports": {
+    "@std/toml": "jsr:@std/toml@1.0.11"
+  },
+  "workspace": [
+    "apps/desktop",
+    "packages/app-shell",
+    "packages/chat",
+    "packages/contracts",
+    "packages/editor",
+    "packages/plugin-sdk",
+    "packages/ui",
+    "packages/workflow-mock",
+    "packages/workflow-runtime"
+  ],
+  "nodeModulesDir": "manual",
+  "allowScripts": []
+}

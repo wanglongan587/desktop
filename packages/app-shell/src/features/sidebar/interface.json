@@ -1,0 +1,18 @@
+{
+  "owner": "Account presentation",
+  "modules": {
+    "./user-profile": {
+      "exports": ["UserProfile"],
+      "purpose": "Workspace sidebar composes account presentation without owning account UI."
+    },
+    "./sidebar-identity": {
+      "exports": ["sidebarIdentity", "SidebarIdentity", "SidebarAccountAction"],
+      "purpose": "Workspace sidebar picks the account it shows (Ora account or Git identity) and the sign-in invitation beside it from the host's Cloud connection."
+    },
+    "./translations": {
+      "exports": ["sidebarTranslations"],
+      "purpose": "The single i18n composition loads this feature's pure resource bundle.",
+      "kind": "resources"
+    }
+  }
+}

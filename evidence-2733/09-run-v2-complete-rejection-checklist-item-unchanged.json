@@ -1,0 +1,28 @@
+{
+  "request": {
+    "runId": "14fb4a0d-f801-42ee-9633-562e7d024e90",
+    "nodeId": "writer",
+    "nodeRunId": "10dfb5d4-c55b-4dec-83f9-c922e7d2f1cb",
+    "force": false,
+    "confirmInitialTurn": true,
+    "confirmAgentCompletion": "signalId"
+  },
+  "result": {
+    "ok": false,
+    "error": {
+      "code": "workflow_node_incomplete",
+      "params": {
+        "nodeId": "writer",
+        "blockers": [
+          {
+            "kind": "checklist_item_unchanged",
+            "params": {
+              "path": "reports/kept.md"
+            }
+          }
+        ]
+      },
+      "requestId": "cb941a78-b617-421f-9057-a9e21712d9a8"
+    }
+  }
+}

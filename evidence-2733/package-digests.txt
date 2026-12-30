@@ -1,0 +1,3 @@
+67c719fae72a9e9e88c4d7df9b40fa824c53ad6366c8aaac7034b9c368bf834a *data/home/plugins/installed/official/ora-space.opencode/0.7.0-opencode2.2/main.js
+33507c0e78150f26e8e9d3964068b45e1137e1ea85c93d3db55ec368776050d5 *data/home/plugins/installed/official/ora-space.opencode/0.7.0-opencode2.2/orax.toml
+f61eaea3b6be5f8ce49102ade774f750f13e18cbbd2783d8e8abb57cbcd88a49 *downloads/opencode-win.orax
