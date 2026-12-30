@@ -1,0 +1,105 @@
+{
+  "results": [
+    {
+      "name": "A-edges-null: 不出现「无法识别的响应」",
+      "ok": true,
+      "detail": "工作流定义无效：edge[0] must be an object"
+    },
+    {
+      "name": "A-edges-null: 显示明确校验错误",
+      "ok": true,
+      "detail": "工作流定义无效：edge[0] must be an object"
+    },
+    {
+      "name": "A-edges-null: 未创建工作流",
+      "ok": true,
+      "detail": "workflows=0"
+    },
+    {
+      "name": "B-node-bad-id: 不出现「无法识别的响应」",
+      "ok": true,
+      "detail": "工作流定义无效：node[1] id must be a string; node[1] has a non-finite position; edge e-start-understand references an unknown node; edge e-understand-quality references an unknown node"
+    },
+    {
+      "name": "B-node-bad-id: 显示明确校验错误",
+      "ok": true,
+      "detail": "工作流定义无效：node[1] id must be a string; node[1] has a non-finite position; edge e-start-understand references an unknown node; edge e-understand-quality references an unknown node"
+    },
+    {
+      "name": "B-node-bad-id: 未创建工作流",
+      "ok": true,
+      "detail": "workflows=0"
+    },
+    {
+      "name": "C-source-nested: 不出现「无法识别的响应」",
+      "ok": true,
+      "detail": "工作流定义无效：edge[1] (object → \"quality\") source must be a string"
+    },
+    {
+      "name": "C-source-nested: 显示明确校验错误",
+      "ok": true,
+      "detail": "工作流定义无效：edge[1] (object → \"quality\") source must be a string"
+    },
+    {
+      "name": "C-source-nested: 未创建工作流",
+      "ok": true,
+      "detail": "workflows=0"
+    },
+    {
+      "name": "D-edge-bad-id-unknown: 不出现「无法识别的响应」",
+      "ok": true,
+      "detail": "工作流定义无效：edge[1] (\"understand\" → \"nope\") id must be a string; edge[1] references an unknown node"
+    },
+    {
+      "name": "D-edge-bad-id-unknown: 显示明确校验错误",
+      "ok": true,
+      "detail": "工作流定义无效：edge[1] (\"understand\" → \"nope\") id must be a string; edge[1] references an unknown node"
+    },
+    {
+      "name": "D-edge-bad-id-unknown: 未创建工作流",
+      "ok": true,
+      "detail": "workflows=0"
+    },
+    {
+      "name": "E-reorder-index: 不出现「无法识别的响应」",
+      "ok": true,
+      "detail": "工作流定义无效：node[0] is missing id"
+    },
+    {
+      "name": "E-reorder-index: 显示明确校验错误",
+      "ok": true,
+      "detail": "工作流定义无效：node[0] is missing id"
+    },
+    {
+      "name": "E-reorder-index: 未创建工作流",
+      "ok": true,
+      "detail": "workflows=0"
+    },
+    {
+      "name": "F-long-id: 不出现「无法识别的响应」",
+      "ok": true,
+      "detail": "工作流定义无效：edge[2] (\"quality\" → \"tests\") is missing id"
+    },
+    {
+      "name": "F-long-id: 显示明确校验错误",
+      "ok": true,
+      "detail": "工作流定义无效：edge[2] (\"quality\" → \"tests\") is missing id"
+    },
+    {
+      "name": "F-long-id: 超长 id 不横向溢出且错误文字可换行",
+      "ok": true,
+      "detail": "{\"overflow\":false,\"overflowWrap\":\"break-word\",\"wordBreak\":\"normal\",\"alertOverflow\":false}"
+    },
+    {
+      "name": "F-long-id: 未创建工作流",
+      "ok": true,
+      "detail": "workflows=0"
+    },
+    {
+      "name": "合法文档导入成功且图完整（创建 + 发布，真实后端）",
+      "ok": true,
+      "detail": "nodes=6 edges=6"
+    }
+  ],
+  "at": "2026-12-30T11:32:01.828Z"
+}
